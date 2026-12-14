@@ -175,6 +175,7 @@ World::World(Driver* driver, const State& state)
     data_.tuple       = unify<Tuple>(sigma(), Defs{});
     data_.type_nat    = insert<mim::Nat>(*this);
     data_.type_idx    = insert<mim::Idx>(pi(type_nat(), type()));
+    data_.poison      = insert<Poison>(*this);
     // A frozen World cannot create them on demand, but e.g. Def::num_tprojs needs them to compute an arity.
     for (size_t i = 0; i != Num_Lit_Nats; ++i)
         data_.lit_nats[i] = lit(type_nat(), i);
